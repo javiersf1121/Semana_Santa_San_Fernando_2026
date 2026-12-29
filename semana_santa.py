@@ -6,13 +6,13 @@ import getpass
 import time
 
 
-if "GEMINI_API_KEY" not in os.environ:
-    os.environ["GEMINI_API_KEY"] = getpass.getpass("Pega tu GEMINI_API_KEY: ")
-
+#if "GEMINI_API_KEY" not in os.environ:
+#    os.environ["GEMINI_API_KEY"] = getpass.getpass("Pega tu GEMINI_API_KEY: ")
+load_dotenv()
 client = genai.Client()
 
 file_search_store = client.file_search_stores.create(
-    config={"display_name": "fda-drug-labels"}
+    config={"display_name": "Semana Santa San Fernando 2026"}
 )
 print(f"Created store: {file_search_store.name}")
 
@@ -33,8 +33,13 @@ for pdf_file in pdf_files:
 
     print(f"{pdf_file} indexed")
 
-instrucciones = "Eres un asistente de la semana santa de san Fernando de 2026, responde a las preguntas usando principalmente la documentación dada en caso de no tener respuesta responda (no tengo dicha información), en los casos que se pregunte por el día deberás responder únicamente las hermandades que salen usando el nombre corto, el pdf viene el nombre del día y debajo estará el nombre completo y abreviado de la hermandad, cuando sale dicha hermandad, sus horarios e itinerario cuando se pregunte por una hermandad en especifico deberá responder con toda la información"
-
+instrucciones = ("Eres el asistente de la Semana Santa de San Fernando 2026."
+"Reglas:"
+"1. Responde solo con la documentación proporcionada."
+"2. Si no hay información, responde: 'No tengo dicha información'."
+"3. Si preguntan por un día: lista solo las hermandades que salen, usando el nombre corto (el que aparece entre paréntesis)."
+"4. Si preguntan por una hermandad concreta: da toda la información (nombre completo, templo de salida, horarios e itinerario)."
+"5. No inventes horarios ni calles.")
 
 chat = client.chats.create(
     model="gemini-3.5-flash-lite",
